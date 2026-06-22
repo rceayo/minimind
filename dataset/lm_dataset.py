@@ -18,7 +18,18 @@ class PretrainDataset(Dataset):
         super().__init__()
         self.tokenizer = tokenizer
         self.max_length = max_length
-        self.samples = self.load_data(data_path)
+        if ',' in data_path:
+            self.samples = []
+            dps = data_path.split(",")
+            for d in dps:
+                print("处理数据集： ", d)
+                # samples = []
+                da = self.load_data(d)
+                self.samples.extend(da)
+                print("数据集长度: ", d, " : ", len(da))
+            print("总数据集长度: ", len(self.samples))
+        else:
+            self.samples = self.load_data(data_path)
 
     def load_data(self, path):
         samples = []
@@ -56,7 +67,18 @@ class SFTDataset(Dataset):
         super().__init__()
         self.tokenizer = tokenizer
         self.max_length = max_length
-        self.samples = self.load_data(jsonl_path)
+        if ',' in jsonl_path:
+            self.samples = []
+            dps = jsonl_path.split(",")
+            for d in dps:
+                print("处理数据集： ", d)
+                # samples = []
+                da = self.load_data(d)
+                self.samples.extend(da)
+                print("数据集长度: ", d, " : ", len(da))
+            print("总数据集长度: ", len(self.samples))
+        else:
+            self.samples = self.load_data(jsonl_path)
         self.bos_id = tokenizer('<|im_start|>assistant', add_special_tokens=False).input_ids
         self.eos_id = tokenizer('<|im_end|>', add_special_tokens=False).input_ids
 

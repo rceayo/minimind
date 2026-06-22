@@ -59,6 +59,7 @@ def get_prompt_datas(args):
                 '推荐一些杭州的特色美食吧。',
                 '请为我讲解“大语言模型”这个概念。',
                 '如何理解ChatGPT？',
+                '写一个贪吃蛇游戏HTML代码',
                 'Introduce the history of the United States, please.'
             ]
         else:
